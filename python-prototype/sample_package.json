@@ -1,0 +1,14 @@
+{
+  "project": "CyberQuest RPG",
+  "terms": [
+    {"id": 1, "key": "menu.start", "source_text": "Start Game", "context": "Главное меню, кнопка старта"},
+    {"id": 2, "key": "menu.exit", "source_text": "Exit", "context": "Главное меню, выход"}
+  ],
+  "translations": [
+    {"id": 10, "term_id": 1, "lang": "ru", "value": "Начать игру", "status": "APPROVED"},
+    {"id": 11, "term_id": 2, "lang": "ru", "value": "Выход", "status": "REVIEWED"}
+  ],
+  "lqa_issues": [
+    {"id": 100, "translation_id": 11, "description": "Текст выходит за границы кнопки", "resolved": false}
+  ]
+}

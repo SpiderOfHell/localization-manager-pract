@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Translation Memory</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 16px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+        th, td { padding: 10px 12px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background: #f5f5f5; }
+        .btn { padding: 8px 14px; background: #2563eb; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
+        input[type="text"] { padding: 8px; border: 1px solid #ccc; border-radius: 6px; width: 300px; }
+    </style>
+</head>
+<body>
+<p><a href="/projects">← К проектам</a></p>
+<h1>🔍 Поиск по переводам</h1>
+
+<form action="/tm" method="get" style="margin-top: 20px;">
+    <input type="text" name="query" placeholder="Введите текст для поиска..." th:value="${query}">
+    <button type="submit" class="btn">Искать</button>
+</form>
+
+<table th:if="${results != null and !results.isEmpty()}">
+    <thead>
+    <tr><th>Термин</th><th>Язык</th><th>Перевод</th><th>Статус</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="r : ${results}">
+        <td th:text="${r.term.key}"></td>
+        <td th:text="${r.language.name}"></td>
+        <td th:text="${r.value}"></td>
+        <td th:text="${r.status}"></td>
+    </tr>
+    </tbody>
+</table>
+<p th:if="${query != null and results.isEmpty()}" style="color: #dc2626;">Ничего не найдено по запросу "<span th:text="${query}"></span>"</p>
+</body>
+</html>
