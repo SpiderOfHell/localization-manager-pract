@@ -39,8 +39,10 @@
         <td th:text="${p.name}"></td>
         <td th:text="${p.description}"></td>
         <td th:text="${p.createdAt}"></td>
-        <td>
+                <td>
             <a th:href="@{'/projects/' + ${p.id} + '/terms'}" class="btn btn-green">Термины</a>
+            <a th:href="@{'/projects/' + ${p.id} + '/export/json'}" class="btn">JSON</a>
+            <a th:href="@{'/projects/' + ${p.id} + '/export/csv'}" class="btn">CSV</a>
             <form th:action="@{'/projects/' + ${p.id} + '/delete'}" method="post" class="inline">
                 <button type="submit" class="btn btn-danger">Удалить</button>
             </form>

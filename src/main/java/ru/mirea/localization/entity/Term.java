@@ -2,21 +2,17 @@ package ru.mirea.localization.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
-import lombok.Setter;
 import lombok.NoArgsConstructor;
-import java.util.List;
+import lombok.Setter;
 import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "terms")
 @Getter
 @Setter
 @NoArgsConstructor
-public class Term {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
+public class Term extends BaseEntity {
     @ManyToOne(optional = false)
     @JoinColumn(name = "project_id")
     private Project project;
@@ -26,6 +22,9 @@ public class Term {
 
     @Column(columnDefinition = "TEXT")
     private String sourceText;
+
+    @Column(columnDefinition = "TEXT")
+    private String context;
 
     @OneToMany(mappedBy = "term", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Translation> translations = new ArrayList<>();

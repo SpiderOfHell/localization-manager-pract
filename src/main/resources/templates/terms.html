@@ -29,18 +29,20 @@
 <form th:action="@{'/projects/' + ${project.id} + '/terms'}" method="post" style="margin-top: 20px;">
     <input type="text" name="key" placeholder="Ключ (например, menu.start)" required>
     <input type="text" name="sourceText" placeholder="Исходный текст" required>
+    <input type="text" name="context" placeholder="Контекст (персонаж, сцена)">
     <button type="submit" class="btn">Добавить термин</button>
 </form>
 
 <table>
     <thead>
-    <tr><th>ID</th><th>Ключ</th><th>Исходный текст</th><th>Действия</th></tr>
+    <tr><th>ID</th><th>Ключ</th><th>Исходный текст</th><th>Контекст</th><th>Действия</th></tr>
     </thead>
     <tbody>
     <tr th:each="t : ${terms}">
         <td th:text="${t.id}"></td>
         <td th:text="${t.key}"></td>
         <td th:text="${t.sourceText}"></td>
+        <td th:text="${t.context}"></td>
         <td>
             <a th:href="@{'/terms/' + ${t.id} + '/translations'}" class="btn btn-green">Переводы</a>
         </td>
