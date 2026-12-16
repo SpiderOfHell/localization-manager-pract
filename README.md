@@ -90,24 +90,23 @@ localization-manager-pract/
     2. Клонируйте репозиторий и перейдите в директорию проекта:bash
     git clone https://github.com/SpiderOfHell/localization-manager-pract.git
     cd localization-manager-pract
-    Используйте код с осторожностью.
+    
     3. Создайте файл .env в корне проекта с параметрами подключения к БД:env
     POSTGRES_DB=localization
     POSTGRES_USER=loc_user
     POSTGRES_PASSWORD=loc_pass
-    Используйте код с осторожностью.
+    
     4. Соберите и запустите контейнеры приложения и PostgreSQL:bash
     docker compose up -d --build
-    Используйте код с осторожностью.
+    
     5. Откройте в браузере http://localhost:8080/projects.
 
 2. Запуск модульных тестов
 
 * Java (JUnit 5):bash
 ./mvnw test
-Используйте код с осторожностью.
+
 * Python (процедурный прототип и pytest):bash
 cd python-prototype
 python3 localization_pipeline.py
 pytest -v
-Используйте код с осторожностью.
